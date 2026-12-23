@@ -1,10 +1,12 @@
 ---
 id: nemotron_transcribe_speech_to_text
 title: "How to Build a Private Speech-to-Text Service with NVIDIA Nemotron 3.5 Transcribe (Tested on a Glows.ai L40S)"
-date: "2026-11-27 17:00"
-description: "Deploy the FP8 version of NVIDIA's open-source speech model Nemotron 3.5 Transcribe on a Glows.ai NVIDIA L40S (48GB) and serve it with vLLM as a private speech-to-text API, so your recordings never go to a third-party service."
+date: "2026-12-23 16:00"
+description: "Deploy the FP8 version of NVIDIA's open-source speech model Nemotron 3.5 Transcribe on a Glows.ai NVIDIA L40S (48GB) and serve it with vLLM as a private speech-to-text API, without an external transcription service."
 tags:
   - Tutorial
+meta_title: 'Nemotron 3.5 Transcribe: Private Speech-to-Text | Glows.ai'
+meta_description: 'Learn how to build a private speech-to-text service with NVIDIA Nemotron 3.5 Transcribe on Glows.ai, and run transcription on your own deployment.'
 ---
 
 This tutorial walks you through deploying NVIDIA's open-source speech model Nemotron 3.5 Transcribe on a single NVIDIA L40S (48GB) on [Glows.ai](https://glows.ai), and setting it up as a private speech-to-text API. The whole process takes about 20–30 minutes. At the end, you'll use a Python script to turn a recording into a transcript: a roughly 1-minute English conversation is transcribed in 2.9 seconds.
@@ -44,7 +46,7 @@ Every command in this tutorial was run end to end on 2026-11-26 in the following
 
 ### Why an L40S and the FP8 Version
 
-Although only 4.3B parameters are active at a time, all 34B weights still have to fit in GPU memory. In testing, the full BF16 version needs more than 75GB, and NVIDIA recommends a GPU with 80GB or more. An RTX 4090 (24GB) can't even fit the FP8 version.
+Although the model activates only about 4.3B parameters per inference, this deployment keeps all 34B parameters in GPU memory. In testing, the full BF16 version needs more than 75GB, and NVIDIA recommends a GPU with 80GB or more. An RTX 4090 (24GB) can't even fit the FP8 version.
 
 The official [FP8 version](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8) lists the L40S 48GB as supported. The model itself takes about 31GB, leaving enough room to process 1 hour of audio. In terms of accuracy, the FP8 version's average error rate is only about 1% higher (relative) than BF16. For deployment details, see the [NeMo Speech documentation](https://docs.nvidia.com/nemo/speech/nightly/speechlm2/nemotron_transcribe.html).
 

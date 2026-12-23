@@ -1,10 +1,12 @@
 ---
 id: nemotron_transcribe_speech_to_text
 title: "NVIDIA Nemotron 3.5 Transcribe でプライベートな音声文字起こしサービスを構築する方法（Glows.ai L40S で実測）"
-date: "2026-11-27 17:00"
-description: "Glows.ai の NVIDIA L40S（48GB）に NVIDIA のオープンソース音声モデル Nemotron 3.5 Transcribe の FP8 版をデプロイし、vLLM でプライベートな音声文字起こし API を構築します。録音をサードパーティのサービスに送る必要はありません。"
+date: "2026-12-23 16:00"
+description: "Glows.ai の NVIDIA L40S（48GB）に NVIDIA のオープンソース音声モデル Nemotron 3.5 Transcribe の FP8 版をデプロイし、vLLM でプライベートな音声文字起こし API を構築します。外部の文字起こしサービスを使う必要はありません。"
 tags:
   - Tutorial
+meta_title: 'Nemotron 3.5 Transcribe：プライベート音声文字起こし｜Glows.ai'
+meta_description: 'Glows.ai で NVIDIA Nemotron 3.5 Transcribe を使い、プライベートな音声文字起こしサービスを構築して、自分の環境で文字起こしを実行する方法を解説します。'
 ---
 
 このチュートリアルでは、[Glows.ai](https://glows.ai) の NVIDIA L40S（48GB）1 枚に NVIDIA のオープンソース音声モデル Nemotron 3.5 Transcribe をデプロイし、プライベートな音声文字起こし API を構築する方法を解説します。手順どおりに進めれば約 20〜30 分で完了し、最後に Python スクリプトで録音ファイルを文字起こしします。約 1 分の英語の会話なら、2.9 秒で文字起こしが終わります。
@@ -44,7 +46,7 @@ tags:
 
 ### L40S と FP8 版を使う理由
 
-一度に有効になるのは 4.3B パラメータだけですが、34B の重みはすべて GPU メモリに載せる必要があります。フル精度の BF16 版は実測で 75GB 以上を使い、公式でも 80GB 以上の GPU が推奨されています。RTX 4090（24GB）では FP8 版すら載りません。
+モデルが推論ごとに有効にするのは約 4.3B パラメータですが、今回のデプロイでは 34B のパラメータをすべて GPU メモリに載せています。フル精度の BF16 版は実測で 75GB 以上を使い、公式でも 80GB 以上の GPU が推奨されています。RTX 4090（24GB）では FP8 版すら載りません。
 
 公式の [FP8 版](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8)は対応 GPU に L40S 48GB を挙げています。モデル自体は約 31GB で、残りの領域で 1 時間の音声を十分に処理できます。精度面では、FP8 版の平均誤り率は BF16 版より約 1%（相対値）高いだけです。デプロイの詳細は [NeMo Speech のドキュメント](https://docs.nvidia.com/nemo/speech/nightly/speechlm2/nemotron_transcribe.html)を参照してください。
 

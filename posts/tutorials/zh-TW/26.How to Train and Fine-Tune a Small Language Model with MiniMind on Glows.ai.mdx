@@ -1,13 +1,15 @@
 ---
 id: minimind_train_finetune
 title: "如何使用 MiniMind 從零訓練並微調小型語言模型（Glows.ai RTX 4090 實測）"
-date: "2026-12-01 17:00"
+date: "2026-12-23 17:00"
 description: "在 Glows.ai 的 RTX 4090 上從零預訓練開源小型語言模型 MiniMind，再用自己的問答資料做 LoRA 微調，比較微調前後的回答，了解小模型學得會什麼、學不會什麼。"
 tags:
   - Tutorial
+meta_title: '在 RTX 4090 上訓練並微調 MiniMind｜Glows.ai'
+meta_description: '了解如何在 Glows.ai 的 RTX 4090 上從零預訓練小型語言模型 MiniMind，並用自己的問答資料做 LoRA 微調。'
 ---
 
-本教程將教大家如何在 [Glows.ai](https://glows.ai) 的一張 NVIDIA GeForce RTX 4090（24GB）上，從零訓練開源小型語言模型 MiniMind，再用自己的問答資料微調作者練好的對話模型，比較微調前後的回答。文中以 Glows.ai 的 FAQ 示範：預訓練實測 50 分 58 秒；LoRA 微調每次約 1 分鐘以內，微調後 FAQ 原題可以一字不差答對。
+本教程將教大家如何在 [Glows.ai](https://glows.ai) 的一張 NVIDIA GeForce RTX 4090（24GB）上，從零訓練開源小型語言模型 MiniMind，再用自己的問答資料微調作者練好的對話模型，比較微調前後的回答。文中以 Glows.ai 的 FAQ 示範：預訓練實測 50 分 58 秒；LoRA 微調每次約 1 分鐘以內，微調後 FAQ 原題可以答對。
 
 本教程包括以下內容：
 
@@ -320,7 +322,7 @@ python ask_pretrain.py > compare/pretrain_progress.txt; cat compare/pretrain_pro
 
 從這張表可以看出三件事：
 
-- **模型是一層一層學會的**：先學會最常見的符號，接著是單字，然後是文法，最後才開始接近事實。到第 5,000 步，中文的回答已經提到「太陽光線的散射」了
+- **模型是分階段學會的**：先學會最常見的符號，接著是單字，然後是文法，最後才開始接近事實。到第 5,000 步，中文的回答已經提到「太陽光線的散射」了
 - **中文進步得比英文快**，因為訓練資料大多是中文
 - **預訓練完的模型只會接話，而且常常一直重複**（a beautiful blue moon…）。要讓它學會回答問題，下一步就是指令微調
 

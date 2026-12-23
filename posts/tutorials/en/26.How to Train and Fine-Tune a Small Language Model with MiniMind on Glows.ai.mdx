@@ -1,13 +1,15 @@
 ---
 id: minimind_train_finetune
 title: "How to Train and Fine-Tune a Small Language Model with MiniMind (Tested on a Glows.ai RTX 4090)"
-date: "2026-12-01 17:00"
+date: "2026-12-23 17:00"
 description: "Pretrain the open-source small language model MiniMind from scratch on a Glows.ai RTX 4090, then fine-tune it with LoRA on your own Q&A data and compare the answers before and after to see what a small model can and can't learn."
 tags:
   - Tutorial
+meta_title: 'Train and Fine-Tune MiniMind on an RTX 4090 | Glows.ai'
+meta_description: 'Learn how to pretrain the small language model MiniMind from scratch and fine-tune it with LoRA on your own Q&A data on a Glows.ai RTX 4090.'
 ---
 
-This tutorial shows how to train the open-source small language model MiniMind from scratch on a single NVIDIA GeForce RTX 4090 (24GB) on [Glows.ai](https://glows.ai), then fine-tune the author's ready-made chat model with your own Q&A data and compare the answers before and after. We use the Glows.ai FAQ as the example: pretraining took 50 minutes 58 seconds, each LoRA fine-tuning run took no more than about a minute, and the fine-tuned model could answer original FAQ questions word for word.
+This tutorial shows how to train the open-source small language model MiniMind from scratch on a single NVIDIA GeForce RTX 4090 (24GB) on [Glows.ai](https://glows.ai), then fine-tune the author's ready-made chat model with your own Q&A data and compare the answers before and after. We use the Glows.ai FAQ as the example: pretraining took 50 minutes 58 seconds, each LoRA fine-tuning run took no more than about a minute, and the fine-tuned model could answer original FAQ questions.
 
 This tutorial covers:
 
@@ -39,7 +41,7 @@ Every command in this tutorial was run end to end on 2026-12-01 in the following
 
 ## Introduction to MiniMind
 
-[MiniMind](https://github.com/jingyaogong/minimind) is an open-source project that shows the full process of building a language model, from an empty model that only outputs gibberish to one that can answer questions.
+[MiniMind](https://github.com/jingyaogong/minimind) is an open-source project that demonstrates how to build a language model, from a randomly initialized model that produces gibberish to one that can answer questions.
 
 - **Model size**: The main model, minimind-3, has about 64 million parameters (0.064B). According to the README, that's about 1/2700 the size of GPT-3
 - **What it covers**: Pretraining, supervised fine-tuning (SFT), LoRA, reinforcement learning, and more. The core code is written from scratch in PyTorch, so you can read it line by line
@@ -48,7 +50,7 @@ Every command in this tutorial was run end to end on 2026-12-01 in the following
 
 ### Why an RTX 4090 and the VLLM 0.26 Image
 
-MiniMind is small. During pretraining, GPU utilization was 100% but only about 7GB of the 24GB of GPU memory was used, so a single RTX 4090 is enough. The VLLM 0.26 image already includes CUDA and PyTorch, so you only need to install MiniMind's own packages. vLLM itself isn't used this time.
+MiniMind is a compact language model. During pretraining, GPU utilization was 100% but only about 7GB of the 24GB of GPU memory was used, so a single RTX 4090 is enough. The VLLM 0.26 image already includes CUDA and PyTorch, so you only need to install MiniMind's own packages. vLLM itself isn't used this time.
 
 ### A Few Terms to Know First
 
@@ -320,7 +322,7 @@ The table below shows how 5 of the versions continued the text. The Chinese prom
 
 The table shows three things:
 
-- **The model learns layer by layer**: first the most common symbols, then words, then grammar, and only at the end something close to facts. By step 5,000, the Chinese answer already mentions the scattering of sunlight
+- **The model learns in stages**: first the most common symbols, then words, then grammar, and only at the end something close to facts. By step 5,000, the Chinese answer already mentions the scattering of sunlight
 - **Chinese improves faster than English**, because most of the training data is Chinese
 - **A pretrained model only continues text, and often repeats itself** (a beautiful blue moon…). Supervised fine-tuning is the next step for teaching it to answer questions
 
@@ -540,7 +542,7 @@ Not enough training (learning rate too low, too few epochs).
 ## Part 10: Analyze the Results
 
 - **LoRA fine-tuning is fast and cheap.** Each run takes no more than about a minute on an RTX 4090 and trains only 0.61% of the model's parameters
-- **With these settings, a 0.064B model can learn your tone and memorize original questions**, but it can't reliably answer the same question worded differently. The third run behaves much like picking the most similar FAQ entry, and it sometimes picks the wrong one
+- **With these settings, the 0.064B model can adopt the FAQ's tone and reproduce the reference answers to the original training questions**, but it can't reliably answer the same question worded differently. The third run behaves much like picking the most similar FAQ entry, and it sometimes picks the wrong one
 - **The harder you train on the FAQ, the more general knowledge the model loses.** After the second and third runs, it could no longer explain why the sky is blue
 - **Two settings changed between the first and second runs** (learning rate and epochs), so we can't tell which one made the bigger difference
 

@@ -1,10 +1,12 @@
 ---
 id: nemotron_transcribe_speech_to_text
 title: "如何使用 NVIDIA Nemotron 3.5 Transcribe 架設私有語音轉文字服務（Glows.ai L40S 實測）"
-date: "2026-11-27 17:00"
-description: "在 Glows.ai 的 NVIDIA L40S（48GB）上部署 NVIDIA 開源語音模型 Nemotron 3.5 Transcribe FP8 版，用 vLLM 架出私有的語音轉文字 API，錄音不用傳給第三方服務。"
+date: "2026-12-23 16:00"
+description: "在 Glows.ai 的 NVIDIA L40S（48GB）上部署 NVIDIA 開源語音模型 Nemotron 3.5 Transcribe FP8 版，用 vLLM 架出私有的語音轉文字 API，不需要另外使用外部的轉錄服務。"
 tags:
   - Tutorial
+meta_title: 'Nemotron 3.5 Transcribe：私有語音轉文字｜Glows.ai'
+meta_description: '了解如何在 Glows.ai 上用 NVIDIA Nemotron 3.5 Transcribe 架設私有語音轉文字服務，在自己的部署上完成轉錄。'
 ---
 
 本教程將教大家如何在 [Glows.ai](https://glows.ai) 的一張 NVIDIA L40S（48GB）上，部署 NVIDIA 開源語音模型 Nemotron 3.5 Transcribe，架出一個私有的語音轉文字 API。照著做大約 20–30 分鐘可以完成，最後用一支 Python 腳本把錄音檔轉成逐字稿：約 1 分鐘的英文對話，2.9 秒就能轉完。
@@ -44,7 +46,7 @@ tags:
 
 ### 為什麼用 L40S + FP8 版本
 
-雖然每次只啟用 4.3B 參數，但 34B 的權重全部要放進顯卡記憶體。完整的 BF16 版實測要用到 75GB 以上，官方建議 80GB 以上的 GPU；RTX 4090（24GB）連 FP8 版都放不下。
+雖然模型每次推論只啟用約 4.3B 參數，這次的部署仍會把全部 34B 參數放在顯卡記憶體裡。完整的 BF16 版實測要用到 75GB 以上，官方建議 80GB 以上的 GPU；RTX 4090（24GB）連 FP8 版都放不下。
 
 官方 [FP8 版](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8)的支援清單列了 L40S 48GB，模型本身約佔 31GB，剩下的空間足夠處理 1 小時的音檔。準確度方面，FP8 版的平均錯誤率只比 BF16 高約 1%（相對值）。部署細節可參考 [NeMo Speech 文件](https://docs.nvidia.com/nemo/speech/nightly/speechlm2/nemotron_transcribe.html)。
 
